@@ -58,3 +58,39 @@ Multimodal-Document-Intelligence-Reasoning-System/
 ├── requirements.txt
 ├── README.md
 └── .gitignore
+
+
+
+## Phase 11: Multimodal Retrieval Integration
+
+Integrated document text, financial tables, and visual page context into a unified RAG retrieval pipeline.
+
+### Key Implementations
+
+- Unified retrieval across three FAISS indexes.
+- Page-level visual context preprocessing.
+- Visual embeddings using BAAI/bge-small-en-v1.5.
+- Combined document, table, and visual retrieval.
+- Distance-based result ranking.
+- RAG generator integration with Qwen2.5-0.5B-Instruct.
+- Structured financial question answering.
+- Evidence-grounded responses and visual interpretation safeguards.
+
+### Retrieval Statistics
+
+| Component | Vectors |
+|---|---:|
+| Document | 2,646 |
+| Financial Tables | 280 |
+| Visual Context | 223 |
+| **Total** | **3,149** |
+
+Embedding dimension: 384
+
+### Validation
+
+- Value creation and business growth query tested.
+- FY 2025–26 net revenues retrieved correctly: ₹1,91,218.60 crore.
+- Supporting PDF page and chunk references validated.
+
+**Limitation:** Visual retrieval currently uses extracted page text and metadata. Actual image-pixel understanding is not yet implemented.
