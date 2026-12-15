@@ -11,7 +11,10 @@ class Retriever:
 
         print("\nLOADING UNIFIED RETRIEVAL SYSTEM...")
 
-        # Shared embedding model
+        # ------------------------------------------
+        # 1. LOAD SHARED EMBEDDING MODEL
+        # ------------------------------------------
+
         self.embedding_model = SentenceTransformer(
             "BAAI/bge-small-en-v1.5"
         )
@@ -19,7 +22,7 @@ class Retriever:
         self.vector_store = VectorStore()
 
         # ------------------------------------------
-        # 1. LOAD DOCUMENT INDEX
+        # 2. LOAD DOCUMENT INDEX
         # ------------------------------------------
 
         print("\nLoading document index...")
@@ -33,7 +36,7 @@ class Retriever:
         )
 
         # ------------------------------------------
-        # 2. LOAD FINANCIAL TABLE INDEX
+        # 3. LOAD FINANCIAL TABLE INDEX
         # ------------------------------------------
 
         print("Loading financial table index...")
@@ -47,10 +50,10 @@ class Retriever:
         )
 
         # ------------------------------------------
-        # 3. LOAD VISUAL INDEX
+        # 4. LOAD ORIGINAL VISUAL INDEX
         # ------------------------------------------
 
-        print("Loading visual context index...")
+        print("Loading original visual context index...")
 
         self.visual_index = self.vector_store.load_index(
             "data/processed/images/visual_faiss_index.bin"
@@ -61,7 +64,35 @@ class Retriever:
         )
 
         # ------------------------------------------
-        # 4. VALIDATE ALL INDEXES
+        # 5. LOAD VISUAL SECTION INDEX
+        # ------------------------------------------
+
+        print("Loading visual section index...")
+
+        self.visual_section_index = self.vector_store.load_index(
+            "data/processed/images/visual_section_faiss_index.bin"
+        )
+
+        self.visual_section_chunks = load_json(
+            "data/processed/images/visual_sections.json"
+        )
+
+        # ------------------------------------------
+        # 6. LOAD TARGETED VISUAL INDEX
+        # ------------------------------------------
+
+        print("Loading targeted visual index...")
+
+        self.visual_targeted_index = self.vector_store.load_index(
+            "data/processed/images/visual_targeted_faiss_index.bin"
+        )
+
+        self.visual_targeted_chunks = load_json(
+            "data/processed/images/visual_targeted_chunks.json"
+        )
+
+        # ------------------------------------------
+        # 7. VALIDATE INDEXES
         # ------------------------------------------
 
         index_pairs = [
@@ -76,9 +107,19 @@ class Retriever:
                 self.table_chunks
             ),
             (
-                "Visual",
+                "Original visual",
                 self.visual_index,
                 self.visual_chunks
+            ),
+            (
+                "Visual section",
+                self.visual_section_index,
+                self.visual_section_chunks
+            ),
+            (
+                "Targeted visual",
+                self.visual_targeted_index,
+                self.visual_targeted_chunks
             )
         ]
 
@@ -86,13 +127,13 @@ class Retriever:
 
             if index.ntotal != len(chunks):
                 raise ValueError(
-                    f"{name} index and record count mismatch."
+                    f"{name} index and record count mismatch: "
+                    f"{index.ntotal} vectors vs {len(chunks)} records."
                 )
 
         dimensions = {
-            self.document_index.d,
-            self.table_index.d,
-            self.visual_index.d
+            index.d
+            for _, index, _ in index_pairs
         }
 
         if len(dimensions) != 1:
@@ -109,21 +150,59 @@ class Retriever:
                 "Index dimension does not match embedding model."
             )
 
+        # Visual indexes used by the combined visual retriever.
+        self.visual_indexes = [
+            (
+                "original_page_index",
+                self.visual_index,
+                self.visual_chunks
+            ),
+            (
+                "section_index",
+                self.visual_section_index,
+                self.visual_section_chunks
+            ),
+            (
+                "targeted_index",
+                self.visual_targeted_index,
+                self.visual_targeted_chunks
+            )
+        ]
+
+        # ------------------------------------------
+        # 8. SYSTEM SUMMARY
+        # ------------------------------------------
+
         print("\nUNIFIED RETRIEVAL SYSTEM READY")
 
         print("Document vectors:", self.document_index.ntotal)
         print("Table vectors:", self.table_index.ntotal)
-        print("Visual vectors:", self.visual_index.ntotal)
 
         print(
-            "Total vectors:",
-            sum(index.ntotal for _, index, _ in index_pairs)
+            "Original visual vectors:",
+            self.visual_index.ntotal
         )
 
+        print(
+            "Visual section vectors:",
+            self.visual_section_index.ntotal
+        )
+
+        print(
+            "Targeted visual vectors:",
+            self.visual_targeted_index.ntotal
+        )
+
+        total_vectors = sum(
+            index.ntotal
+            for _, index, _ in index_pairs
+        )
+
+        print("Total vectors:", total_vectors)
         print("Embedding dimension:", expected_dimension)
 
     # ----------------------------------------------
-    # 5. EMBED USER QUERY
+    # 9. EMBED USER QUERY
     # ----------------------------------------------
 
     def embed_query(self, query):
@@ -138,7 +217,7 @@ class Retriever:
         ).reshape(1, -1)
 
     # ----------------------------------------------
-    # 6. SEARCH DOCUMENT INDEX
+    # 10. SEARCH DOCUMENT INDEX
     # ----------------------------------------------
 
     def search_documents(self, query_embedding, top_k):
@@ -171,7 +250,7 @@ class Retriever:
         return results
 
     # ----------------------------------------------
-    # 7. SEARCH FINANCIAL TABLE INDEX
+    # 11. SEARCH FINANCIAL TABLE INDEX
     # ----------------------------------------------
 
     def search_tables(self, query_embedding, top_k):
@@ -210,55 +289,217 @@ class Retriever:
         return results
 
     # ----------------------------------------------
-    # 8. SEARCH VISUAL INDEX
+    # 12. FORMAT VISUAL RETRIEVAL RESULT
     # ----------------------------------------------
 
-    def search_visuals(self, query_embedding, top_k):
+    def format_visual_result(
+        self,
+        chunk,
+        distance,
+        index_source
+    ):
 
-        distances, indices = self.visual_index.search(
-            query_embedding,
-            min(top_k, self.visual_index.ntotal)
-        )
+        page_number = chunk.get("page_number")
 
-        results = []
+        if page_number is None:
+            page_numbers = chunk.get("page_numbers", [])
+            if page_numbers:
+                page_number = page_numbers[0]
 
-        for idx, distance in zip(
-            indices[0],
-            distances[0]
-        ):
+        return {
+            "chunk_id": chunk.get("chunk_id"),
+            "visual_id": chunk.get(
+                "visual_id",
+                chunk.get("chunk_id")
+            ),
+            "source_type": "visual",
+            "visual_type": chunk.get(
+                "visual_type",
+                "page_context"
+            ),
+            "visual_types": chunk.get(
+                "visual_types",
+                []
+            ),
+            "candidate_categories": chunk.get(
+                "candidate_categories",
+                []
+            ),
+            "page_number": page_number,
+            "page_numbers": chunk.get(
+                "page_numbers",
+                [page_number] if page_number is not None else []
+            ),
+            "source_document": chunk.get(
+                "source_document",
+                "sample.pdf"
+            ),
+            "image_path": chunk.get("image_path"),
+            "visual_assets": chunk.get(
+                "visual_assets",
+                []
+            ),
+            "distance": float(distance),
+            "text": chunk.get(
+                "text",
+                chunk.get("search_text", "")
+            ),
+            "visual_index_source": index_source
+        }
 
-            if idx < 0:
+    # ----------------------------------------------
+    # 13. SEARCH ALL VISUAL INDEXES
+    # ----------------------------------------------
+
+    def search_visuals(
+        self,
+        query_embedding,
+        top_k,
+        prioritize_targeted=False
+    ):
+
+        page_results = {}
+
+        targeted_pages = []
+
+        # ------------------------------------------
+        # 13A. PRIORITIZE TARGETED VISUAL CANDIDATES
+        # ------------------------------------------
+
+        if prioritize_targeted and self.visual_targeted_index.ntotal > 0:
+
+            distances, indices = self.visual_targeted_index.search(
+                query_embedding,
+                min(2, self.visual_targeted_index.ntotal)
+            )
+
+            for idx, distance in zip(
+                indices[0],
+                distances[0]
+            ):
+
+                if idx < 0:
+                    continue
+
+                chunk = self.visual_targeted_chunks[idx]
+
+                result = self.format_visual_result(
+                    chunk,
+                    distance,
+                    "targeted_index"
+                )
+
+                page_number = result["page_number"]
+
+                if page_number is None:
+                    continue
+
+                if page_number not in targeted_pages:
+                    targeted_pages.append(page_number)
+
+                page_results[page_number] = result
+
+        # ------------------------------------------
+        # 13B. SEARCH ALL THREE VISUAL INDEXES
+        # ------------------------------------------
+
+        for index_name, index, chunks in self.visual_indexes:
+
+            if index.ntotal == 0:
                 continue
 
-            chunk = self.visual_chunks[idx]
+            candidate_count = min(
+                max(top_k * 5, 25),
+                index.ntotal
+            )
 
-            results.append({
-                "chunk_id": chunk["chunk_id"],
-                "visual_id": chunk["visual_id"],
-                "source_type": "visual",
-                "visual_type": chunk["visual_type"],
-                "visual_types": chunk["visual_types"],
-                "candidate_categories": chunk[
-                    "candidate_categories"
-                ],
-                "page_number": chunk["page_number"],
-                "page_numbers": chunk["page_numbers"],
-                "source_document": chunk["source_document"],
-                "image_path": chunk["image_path"],
-                "visual_assets": chunk["visual_assets"],
-                "distance": float(distance),
-                "text": chunk["text"]
-            })
+            distances, indices = index.search(
+                query_embedding,
+                candidate_count
+            )
 
-        return results
+            for idx, distance in zip(
+                indices[0],
+                distances[0]
+            ):
+
+                if idx < 0:
+                    continue
+
+                chunk = chunks[idx]
+
+                result = self.format_visual_result(
+                    chunk,
+                    distance,
+                    index_name
+                )
+
+                page_number = result["page_number"]
+
+                if page_number is None:
+                    continue
+
+                # Keep the closest matching record per PDF page.
+                if page_number not in page_results:
+
+                    page_results[page_number] = result
+
+                elif (
+                    result["distance"]
+                    < page_results[page_number]["distance"]
+                ):
+
+                    page_results[page_number] = result
+
+        # ------------------------------------------
+        # 13C. RANK VISUAL RESULTS
+        # ------------------------------------------
+
+        if prioritize_targeted:
+
+            prioritized_results = [
+                page_results[page]
+                for page in targeted_pages
+                if page in page_results
+            ]
+
+            remaining_results = [
+                result
+                for page, result in page_results.items()
+                if page not in targeted_pages
+            ]
+
+            remaining_results.sort(
+                key=lambda item: item["distance"]
+            )
+
+            return (
+                prioritized_results + remaining_results
+            )[:top_k]
+
+        results = list(page_results.values())
+
+        results.sort(
+            key=lambda item: item["distance"]
+        )
+
+        return results[:top_k]
 
     # ----------------------------------------------
-    # 9. UNIFIED RETRIEVAL
+    # 14. UNIFIED RETRIEVAL
     # ----------------------------------------------
 
     def search(self, query, top_k=5):
 
         query_embedding = self.embed_query(query)
+
+        query_lower = query.lower()
+
+        # Targeted retrieval is activated only for
+        # value-creation-model queries.
+        prioritize_targeted = (
+            "value creation model" in query_lower
+        )
 
         document_results = self.search_documents(
             query_embedding,
@@ -272,29 +513,90 @@ class Retriever:
 
         visual_results = self.search_visuals(
             query_embedding,
-            top_k
+            top_k,
+            prioritize_targeted=prioritize_targeted
         )
 
-        # Combine all three retrieval sources.
-        combined_results = (
-            document_results
-            + table_results
-            + visual_results
+        # Explicit visual page-retrieval requests.
+        visual_keywords = [
+            "visual",
+            "image",
+            "chart",
+            "graph",
+            "infographic",
+            "diagram",
+            "figure",
+            "illustration",
+            "which pdf page contains",
+            "which page contains"
+        ]
+
+        is_visual_query = any(
+            keyword in query_lower
+            for keyword in visual_keywords
         )
 
-        # All indexes use the same embedding model
-        # and L2 distance metric.
-        combined_results.sort(
-            key=lambda item: item["distance"]
-        )
+        # ------------------------------------------
+        # 14A. COMBINE RETRIEVAL RESULTS
+        # ------------------------------------------
 
-        final_results = combined_results[:top_k]
+        if is_visual_query:
+
+            combined_results = (
+                visual_results[:3]
+                + document_results[:1]
+                + table_results[:1]
+            )
+
+        else:
+
+            combined_results = (
+                document_results
+                + table_results
+                + visual_results
+            )
+
+            combined_results.sort(
+                key=lambda item: item["distance"]
+            )
+
+        # ------------------------------------------
+        # 14B. REMOVE DUPLICATE RECORDS
+        # ------------------------------------------
+
+        unique_results = []
+        seen = set()
+
+        for result in combined_results:
+
+            identity = (
+                result["source_type"],
+                result["page_number"],
+                result.get("chunk_id")
+            )
+
+            if identity not in seen:
+
+                seen.add(identity)
+                unique_results.append(result)
+
+        final_results = unique_results[:top_k]
+
+        # ------------------------------------------
+        # 14C. DISPLAY RETRIEVAL SUMMARY
+        # ------------------------------------------
 
         print("\n" + "=" * 60)
         print("UNIFIED RETRIEVAL SUMMARY")
         print("=" * 60)
 
         print("Query:", query)
+
+        print(
+            "Query type:",
+            "Visual" if is_visual_query else "General"
+        )
+
         print("Document results:", len(document_results))
         print("Table results:", len(table_results))
         print("Visual results:", len(visual_results))
@@ -303,7 +605,7 @@ class Retriever:
         return final_results
 
     # ----------------------------------------------
-    # 10. DISPLAY RESULTS
+    # 15. DISPLAY RESULTS
     # ----------------------------------------------
 
     def display_results(self, results):
@@ -335,10 +637,17 @@ class Retriever:
 
                 print("Visual ID:", result["visual_id"])
                 print("Visual types:", result["visual_types"])
+
                 print(
                     "Categories:",
                     result["candidate_categories"]
                 )
+
+                print(
+                    "Visual index:",
+                    result["visual_index_source"]
+                )
+
                 print(
                     "Preserved visual assets:",
                     len(result["visual_assets"])
