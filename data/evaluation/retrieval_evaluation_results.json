@@ -6,8 +6,11 @@
         "independent_source_recall_at_5": 0.8571,
         "retrieved_expected_sources": 6,
         "total_expected_sources": 7,
-        "unified_question_hit_rate_at_5": 1.0,
-        "unified_question_hits": 7
+        "baseline_unified_hit_rate_at_5": 1.0,
+        "baseline_unified_hits": 7,
+        "reranked_unified_hit_rate_at_5": 1.0,
+        "reranked_unified_hits": 7,
+        "reranking_change_in_hits": 0
     },
     "visual_channel_metrics": {
         "original_page_index": {
@@ -120,23 +123,28 @@
     "category_metrics": {
         "numerical_financial": {
             "questions": 2,
-            "unified_hits": 2
+            "baseline_hits": 2,
+            "reranked_hits": 2
         },
         "financial_comparison": {
             "questions": 1,
-            "unified_hits": 1
+            "baseline_hits": 1,
+            "reranked_hits": 1
         },
         "visual_page_retrieval": {
             "questions": 2,
-            "unified_hits": 2
+            "baseline_hits": 2,
+            "reranked_hits": 2
         },
         "document_factual": {
             "questions": 1,
-            "unified_hits": 1
+            "baseline_hits": 1,
+            "reranked_hits": 1
         },
         "csr_disclosure": {
             "questions": 1,
-            "unified_hits": 1
+            "baseline_hits": 1,
+            "reranked_hits": 1
         }
     },
     "question_results": [
@@ -160,7 +168,8 @@
                 }
             ],
             "source_recall_at_5": 1.0,
-            "unified_retrieval_hit_at_5": true,
+            "baseline_unified_hit_at_5": true,
+            "reranked_unified_hit_at_5": true,
             "visual_channel_comparison": {
                 "original_page_index": {
                     "retrieved_pages": [
@@ -211,7 +220,7 @@
                     "hit_at_5": false
                 }
             },
-            "unified_results": [
+            "baseline_results": [
                 {
                     "rank": 1,
                     "source_type": "financial_table",
@@ -247,6 +256,48 @@
                     "chunk_id": "table_040",
                     "distance": 0.31147754192352295
                 }
+            ],
+            "reranked_results": [
+                {
+                    "rank": 1,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_050",
+                    "distance": 0.22512298822402954,
+                    "rerank_score": 8.929450988769531
+                },
+                {
+                    "rank": 2,
+                    "source_type": "document",
+                    "page_number": 57,
+                    "chunk_id": 235,
+                    "distance": 0.4098406434059143,
+                    "rerank_score": 8.332742691040039
+                },
+                {
+                    "rank": 3,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_049",
+                    "distance": 0.31337738037109375,
+                    "rerank_score": 7.7165913581848145
+                },
+                {
+                    "rank": 4,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_048",
+                    "distance": 0.33569109439849854,
+                    "rerank_score": 7.651332855224609
+                },
+                {
+                    "rank": 5,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_030",
+                    "distance": 0.291449636220932,
+                    "rerank_score": 7.096667289733887
+                }
             ]
         },
         {
@@ -269,7 +320,8 @@
                 }
             ],
             "source_recall_at_5": 1.0,
-            "unified_retrieval_hit_at_5": true,
+            "baseline_unified_hit_at_5": true,
+            "reranked_unified_hit_at_5": true,
             "visual_channel_comparison": {
                 "original_page_index": {
                     "retrieved_pages": [
@@ -321,7 +373,7 @@
                     "hit_at_5": false
                 }
             },
-            "unified_results": [
+            "baseline_results": [
                 {
                     "rank": 1,
                     "source_type": "financial_table",
@@ -357,6 +409,48 @@
                     "chunk_id": "table_027",
                     "distance": 0.24821923673152924
                 }
+            ],
+            "reranked_results": [
+                {
+                    "rank": 1,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_030",
+                    "distance": 0.16285070776939392,
+                    "rerank_score": 8.752202987670898
+                },
+                {
+                    "rank": 2,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_010",
+                    "distance": 0.20452260971069336,
+                    "rerank_score": 8.275932312011719
+                },
+                {
+                    "rank": 3,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_029",
+                    "distance": 0.2237861603498459,
+                    "rerank_score": 7.711025714874268
+                },
+                {
+                    "rank": 4,
+                    "source_type": "document",
+                    "page_number": 44,
+                    "chunk_id": 197,
+                    "distance": 0.39014068245887756,
+                    "rerank_score": 7.531092643737793
+                },
+                {
+                    "rank": 5,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_028",
+                    "distance": 0.25599995255470276,
+                    "rerank_score": 7.446950912475586
+                }
             ]
         },
         {
@@ -379,7 +473,8 @@
                 }
             ],
             "source_recall_at_5": 1.0,
-            "unified_retrieval_hit_at_5": true,
+            "baseline_unified_hit_at_5": true,
+            "reranked_unified_hit_at_5": true,
             "visual_channel_comparison": {
                 "original_page_index": {
                     "retrieved_pages": [
@@ -430,7 +525,7 @@
                     "hit_at_5": false
                 }
             },
-            "unified_results": [
+            "baseline_results": [
                 {
                     "rank": 1,
                     "source_type": "financial_table",
@@ -466,6 +561,48 @@
                     "chunk_id": "visual_page_0247",
                     "distance": 0.34120965003967285
                 }
+            ],
+            "reranked_results": [
+                {
+                    "rank": 1,
+                    "source_type": "document",
+                    "page_number": 57,
+                    "chunk_id": 235,
+                    "distance": 0.4488043189048767,
+                    "rerank_score": 6.073681831359863
+                },
+                {
+                    "rank": 2,
+                    "source_type": "visual_page_context",
+                    "page_number": 247,
+                    "chunk_id": "visual_page_0247",
+                    "distance": 0.34120965003967285,
+                    "rerank_score": 5.634943008422852
+                },
+                {
+                    "rank": 3,
+                    "source_type": "document",
+                    "page_number": 44,
+                    "chunk_id": 197,
+                    "distance": 0.424255907535553,
+                    "rerank_score": 5.481531143188477
+                },
+                {
+                    "rank": 4,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_049",
+                    "distance": 0.32955223321914673,
+                    "rerank_score": 5.162832260131836
+                },
+                {
+                    "rank": 5,
+                    "source_type": "document",
+                    "page_number": 258,
+                    "chunk_id": 1010,
+                    "distance": 0.46041154861450195,
+                    "rerank_score": 5.140685081481934
+                }
             ]
         },
         {
@@ -482,7 +619,8 @@
                 }
             ],
             "source_recall_at_5": 0.0,
-            "unified_retrieval_hit_at_5": true,
+            "baseline_unified_hit_at_5": true,
+            "reranked_unified_hit_at_5": true,
             "visual_channel_comparison": {
                 "original_page_index": {
                     "retrieved_pages": [
@@ -544,7 +682,7 @@
                     "hit_at_5": true
                 }
             },
-            "unified_results": [
+            "baseline_results": [
                 {
                     "rank": 1,
                     "source_type": "visual_page_context",
@@ -580,6 +718,48 @@
                     "chunk_id": "table_254",
                     "distance": 0.5133655667304993
                 }
+            ],
+            "reranked_results": [
+                {
+                    "rank": 1,
+                    "source_type": "visual_page_context",
+                    "page_number": 4,
+                    "chunk_id": "visual_page_0004_section_001_targeted",
+                    "distance": 0.4952770471572876,
+                    "rerank_score": null
+                },
+                {
+                    "rank": 2,
+                    "source_type": "visual_page_context",
+                    "page_number": 58,
+                    "chunk_id": "visual_page_0058_section_004",
+                    "distance": 0.5524231791496277,
+                    "rerank_score": null
+                },
+                {
+                    "rank": 3,
+                    "source_type": "visual_page_context",
+                    "page_number": 89,
+                    "chunk_id": "visual_page_0089_section_001",
+                    "distance": 0.47566351294517517,
+                    "rerank_score": null
+                },
+                {
+                    "rank": 4,
+                    "source_type": "visual_page_context",
+                    "page_number": 152,
+                    "chunk_id": "visual_page_0152_section_002",
+                    "distance": 0.4758855700492859,
+                    "rerank_score": null
+                },
+                {
+                    "rank": 5,
+                    "source_type": "visual_page_context",
+                    "page_number": 156,
+                    "chunk_id": "visual_page_0156_section_003",
+                    "distance": 0.4775649309158325,
+                    "rerank_score": null
+                }
             ]
         },
         {
@@ -598,7 +778,8 @@
                 }
             ],
             "source_recall_at_5": 1.0,
-            "unified_retrieval_hit_at_5": true,
+            "baseline_unified_hit_at_5": true,
+            "reranked_unified_hit_at_5": true,
             "visual_channel_comparison": {
                 "original_page_index": {
                     "retrieved_pages": [
@@ -649,7 +830,7 @@
                     "hit_at_5": false
                 }
             },
-            "unified_results": [
+            "baseline_results": [
                 {
                     "rank": 1,
                     "source_type": "document",
@@ -685,6 +866,48 @@
                     "chunk_id": "table_254",
                     "distance": 0.47774583101272583
                 }
+            ],
+            "reranked_results": [
+                {
+                    "rank": 1,
+                    "source_type": "document",
+                    "page_number": 6,
+                    "chunk_id": 22,
+                    "distance": 0.492465078830719,
+                    "rerank_score": 3.7451353073120117
+                },
+                {
+                    "rank": 2,
+                    "source_type": "document",
+                    "page_number": 250,
+                    "chunk_id": 966,
+                    "distance": 0.46860742568969727,
+                    "rerank_score": 3.6236889362335205
+                },
+                {
+                    "rank": 3,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_182",
+                    "distance": 0.5287758111953735,
+                    "rerank_score": 3.5650341510772705
+                },
+                {
+                    "rank": 4,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_183",
+                    "distance": 0.5345859527587891,
+                    "rerank_score": 3.5648651123046875
+                },
+                {
+                    "rank": 5,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_254",
+                    "distance": 0.47774583101272583,
+                    "rerank_score": 3.2088232040405273
+                }
             ]
         },
         {
@@ -703,7 +926,8 @@
                 }
             ],
             "source_recall_at_5": 1.0,
-            "unified_retrieval_hit_at_5": true,
+            "baseline_unified_hit_at_5": true,
+            "reranked_unified_hit_at_5": true,
             "visual_channel_comparison": {
                 "original_page_index": {
                     "retrieved_pages": [
@@ -765,7 +989,7 @@
                     "hit_at_5": true
                 }
             },
-            "unified_results": [
+            "baseline_results": [
                 {
                     "rank": 1,
                     "source_type": "visual_page_context",
@@ -801,6 +1025,48 @@
                     "chunk_id": "table_259",
                     "distance": 0.707553505897522
                 }
+            ],
+            "reranked_results": [
+                {
+                    "rank": 1,
+                    "source_type": "visual_page_context",
+                    "page_number": 234,
+                    "chunk_id": "visual_page_0234",
+                    "distance": 0.46449553966522217,
+                    "rerank_score": null
+                },
+                {
+                    "rank": 2,
+                    "source_type": "visual_page_context",
+                    "page_number": 4,
+                    "chunk_id": "visual_page_0004",
+                    "distance": 0.5887264013290405,
+                    "rerank_score": null
+                },
+                {
+                    "rank": 3,
+                    "source_type": "visual_page_context",
+                    "page_number": 43,
+                    "chunk_id": "visual_page_0043",
+                    "distance": 0.5972051620483398,
+                    "rerank_score": null
+                },
+                {
+                    "rank": 4,
+                    "source_type": "visual_page_context",
+                    "page_number": 300,
+                    "chunk_id": "visual_page_0300_section_001",
+                    "distance": 0.624650239944458,
+                    "rerank_score": null
+                },
+                {
+                    "rank": 5,
+                    "source_type": "visual_page_context",
+                    "page_number": 1,
+                    "chunk_id": "visual_page_0001",
+                    "distance": 0.6452920436859131,
+                    "rerank_score": null
+                }
             ]
         },
         {
@@ -819,7 +1085,8 @@
                 }
             ],
             "source_recall_at_5": 1.0,
-            "unified_retrieval_hit_at_5": true,
+            "baseline_unified_hit_at_5": true,
+            "reranked_unified_hit_at_5": true,
             "visual_channel_comparison": {
                 "original_page_index": {
                     "retrieved_pages": [
@@ -882,7 +1149,7 @@
                     "hit_at_5": true
                 }
             },
-            "unified_results": [
+            "baseline_results": [
                 {
                     "rank": 1,
                     "source_type": "visual_page_context",
@@ -917,6 +1184,48 @@
                     "page_number": 554,
                     "chunk_id": 2372,
                     "distance": 0.5767587423324585
+                }
+            ],
+            "reranked_results": [
+                {
+                    "rank": 1,
+                    "source_type": "visual_page_context",
+                    "page_number": 300,
+                    "chunk_id": "visual_page_0300_section_001",
+                    "distance": 0.43466782569885254,
+                    "rerank_score": -0.1510310173034668
+                },
+                {
+                    "rank": 2,
+                    "source_type": "document",
+                    "page_number": 298,
+                    "chunk_id": 1248,
+                    "distance": 0.6120962500572205,
+                    "rerank_score": -3.300889253616333
+                },
+                {
+                    "rank": 3,
+                    "source_type": "document",
+                    "page_number": 300,
+                    "chunk_id": 1255,
+                    "distance": 0.6047184467315674,
+                    "rerank_score": -3.8281795978546143
+                },
+                {
+                    "rank": 4,
+                    "source_type": "document",
+                    "page_number": 454,
+                    "chunk_id": 1930,
+                    "distance": 0.6161962151527405,
+                    "rerank_score": -4.044243812561035
+                },
+                {
+                    "rank": 5,
+                    "source_type": "document",
+                    "page_number": 300,
+                    "chunk_id": 1254,
+                    "distance": 0.5854920148849487,
+                    "rerank_score": -4.33173131942749
                 }
             ]
         }

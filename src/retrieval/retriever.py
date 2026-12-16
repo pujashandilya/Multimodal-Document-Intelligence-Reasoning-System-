@@ -3,6 +3,7 @@ from sentence_transformers import SentenceTransformer
 
 from src.utils.file_utils import load_json
 from src.retrieval.vector_store import VectorStore
+from src.retrieval.reranker import Reranker
 
 
 class Retriever:
@@ -11,19 +12,16 @@ class Retriever:
 
         print("\nLOADING UNIFIED RETRIEVAL SYSTEM...")
 
-        # ------------------------------------------
         # 1. LOAD SHARED EMBEDDING MODEL
-        # ------------------------------------------
 
         self.embedding_model = SentenceTransformer(
             "BAAI/bge-small-en-v1.5"
         )
 
         self.vector_store = VectorStore()
+        self.reranker = Reranker()
 
-        # ------------------------------------------
         # 2. LOAD DOCUMENT INDEX
-        # ------------------------------------------
 
         print("\nLoading document index...")
 
@@ -35,9 +33,7 @@ class Retriever:
             "data/processed/chunks.json"
         )
 
-        # ------------------------------------------
         # 3. LOAD FINANCIAL TABLE INDEX
-        # ------------------------------------------
 
         print("Loading financial table index...")
 
@@ -49,9 +45,7 @@ class Retriever:
             "data/processed/table_chunks.json"
         )
 
-        # ------------------------------------------
         # 4. LOAD ORIGINAL VISUAL INDEX
-        # ------------------------------------------
 
         print("Loading original visual context index...")
 
@@ -63,9 +57,7 @@ class Retriever:
             "data/processed/images/visual_chunks.json"
         )
 
-        # ------------------------------------------
         # 5. LOAD VISUAL SECTION INDEX
-        # ------------------------------------------
 
         print("Loading visual section index...")
 
@@ -77,9 +69,7 @@ class Retriever:
             "data/processed/images/visual_sections.json"
         )
 
-        # ------------------------------------------
         # 6. LOAD TARGETED VISUAL INDEX
-        # ------------------------------------------
 
         print("Loading targeted visual index...")
 
@@ -91,9 +81,7 @@ class Retriever:
             "data/processed/images/visual_targeted_chunks.json"
         )
 
-        # ------------------------------------------
         # 7. VALIDATE INDEXES
-        # ------------------------------------------
 
         index_pairs = [
             (
@@ -151,6 +139,7 @@ class Retriever:
             )
 
         # Visual indexes used by the combined visual retriever.
+
         self.visual_indexes = [
             (
                 "original_page_index",
@@ -169,9 +158,7 @@ class Retriever:
             )
         ]
 
-        # ------------------------------------------
         # 8. SYSTEM SUMMARY
-        # ------------------------------------------
 
         print("\nUNIFIED RETRIEVAL SYSTEM READY")
 
@@ -201,9 +188,7 @@ class Retriever:
         print("Total vectors:", total_vectors)
         print("Embedding dimension:", expected_dimension)
 
-    # ----------------------------------------------
     # 9. EMBED USER QUERY
-    # ----------------------------------------------
 
     def embed_query(self, query):
 
@@ -216,9 +201,7 @@ class Retriever:
             "float32"
         ).reshape(1, -1)
 
-    # ----------------------------------------------
     # 10. SEARCH DOCUMENT INDEX
-    # ----------------------------------------------
 
     def search_documents(self, query_embedding, top_k):
 
@@ -249,9 +232,7 @@ class Retriever:
 
         return results
 
-    # ----------------------------------------------
     # 11. SEARCH FINANCIAL TABLE INDEX
-    # ----------------------------------------------
 
     def search_tables(self, query_embedding, top_k):
 
@@ -288,9 +269,7 @@ class Retriever:
 
         return results
 
-    # ----------------------------------------------
     # 12. FORMAT VISUAL RETRIEVAL RESULT
-    # ----------------------------------------------
 
     def format_visual_result(
         self,
@@ -302,54 +281,67 @@ class Retriever:
         page_number = chunk.get("page_number")
 
         if page_number is None:
+
             page_numbers = chunk.get("page_numbers", [])
+
             if page_numbers:
                 page_number = page_numbers[0]
 
         return {
             "chunk_id": chunk.get("chunk_id"),
+
             "visual_id": chunk.get(
                 "visual_id",
                 chunk.get("chunk_id")
             ),
+
             "source_type": "visual",
+
             "visual_type": chunk.get(
                 "visual_type",
                 "page_context"
             ),
+
             "visual_types": chunk.get(
                 "visual_types",
                 []
             ),
+
             "candidate_categories": chunk.get(
                 "candidate_categories",
                 []
             ),
+
             "page_number": page_number,
+
             "page_numbers": chunk.get(
                 "page_numbers",
                 [page_number] if page_number is not None else []
             ),
+
             "source_document": chunk.get(
                 "source_document",
                 "sample.pdf"
             ),
+
             "image_path": chunk.get("image_path"),
+
             "visual_assets": chunk.get(
                 "visual_assets",
                 []
             ),
+
             "distance": float(distance),
+
             "text": chunk.get(
                 "text",
                 chunk.get("search_text", "")
             ),
+
             "visual_index_source": index_source
         }
 
-    # ----------------------------------------------
     # 13. SEARCH ALL VISUAL INDEXES
-    # ----------------------------------------------
 
     def search_visuals(
         self,
@@ -359,14 +351,14 @@ class Retriever:
     ):
 
         page_results = {}
-
         targeted_pages = []
 
-        # ------------------------------------------
         # 13A. PRIORITIZE TARGETED VISUAL CANDIDATES
-        # ------------------------------------------
 
-        if prioritize_targeted and self.visual_targeted_index.ntotal > 0:
+        if (
+            prioritize_targeted
+            and self.visual_targeted_index.ntotal > 0
+        ):
 
             distances, indices = self.visual_targeted_index.search(
                 query_embedding,
@@ -399,9 +391,7 @@ class Retriever:
 
                 page_results[page_number] = result
 
-        # ------------------------------------------
         # 13B. SEARCH ALL THREE VISUAL INDEXES
-        # ------------------------------------------
 
         for index_name, index, chunks in self.visual_indexes:
 
@@ -440,6 +430,7 @@ class Retriever:
                     continue
 
                 # Keep the closest matching record per PDF page.
+
                 if page_number not in page_results:
 
                     page_results[page_number] = result
@@ -451,9 +442,7 @@ class Retriever:
 
                     page_results[page_number] = result
 
-        # ------------------------------------------
         # 13C. RANK VISUAL RESULTS
-        # ------------------------------------------
 
         if prioritize_targeted:
 
@@ -485,9 +474,7 @@ class Retriever:
 
         return results[:top_k]
 
-    # ----------------------------------------------
-    # 14. UNIFIED RETRIEVAL
-    # ----------------------------------------------
+    # 14. UNIFIED RETRIEVAL WITH RERANKING
 
     def search(self, query, top_k=5):
 
@@ -495,29 +482,35 @@ class Retriever:
 
         query_lower = query.lower()
 
+        # Retrieve more candidates before reranking.
+
+        candidate_k = max(top_k * 4, 20)
+
         # Targeted retrieval is activated only for
         # value-creation-model queries.
+
         prioritize_targeted = (
             "value creation model" in query_lower
         )
 
         document_results = self.search_documents(
             query_embedding,
-            top_k
+            candidate_k
         )
 
         table_results = self.search_tables(
             query_embedding,
-            top_k
+            candidate_k
         )
 
         visual_results = self.search_visuals(
             query_embedding,
-            top_k,
+            candidate_k,
             prioritize_targeted=prioritize_targeted
         )
 
         # Explicit visual page-retrieval requests.
+
         visual_keywords = [
             "visual",
             "image",
@@ -536,16 +529,14 @@ class Retriever:
             for keyword in visual_keywords
         )
 
-        # ------------------------------------------
         # 14A. COMBINE RETRIEVAL RESULTS
-        # ------------------------------------------
 
         if is_visual_query:
 
             combined_results = (
-                visual_results[:3]
-                + document_results[:1]
-                + table_results[:1]
+                visual_results
+                + document_results
+                + table_results
             )
 
         else:
@@ -560,9 +551,7 @@ class Retriever:
                 key=lambda item: item["distance"]
             )
 
-        # ------------------------------------------
         # 14B. REMOVE DUPLICATE RECORDS
-        # ------------------------------------------
 
         unique_results = []
         seen = set()
@@ -580,11 +569,29 @@ class Retriever:
                 seen.add(identity)
                 unique_results.append(result)
 
-        final_results = unique_results[:top_k]
+        # 14C. RERANK RETRIEVED RESULTS
 
-        # ------------------------------------------
-        # 14C. DISPLAY RETRIEVAL SUMMARY
-        # ------------------------------------------
+        if is_visual_query:
+
+            # Preserve the existing visual retrieval priority.
+            # Do not let the Cross-Encoder override it.
+
+            final_results = unique_results[:top_k]
+
+            print(
+                "Visual query detected: "
+                "preserving visual retrieval priority."
+            )
+
+        else:
+
+            final_results = self.reranker.rerank(
+                query=query,
+                results=unique_results,
+                top_k=top_k
+            )
+
+        # 14D. DISPLAY RETRIEVAL SUMMARY
 
         print("\n" + "=" * 60)
         print("UNIFIED RETRIEVAL SUMMARY")
@@ -604,9 +611,7 @@ class Retriever:
 
         return final_results
 
-    # ----------------------------------------------
     # 15. DISPLAY RESULTS
-    # ----------------------------------------------
 
     def display_results(self, results):
 
@@ -625,6 +630,13 @@ class Retriever:
                 "Distance:",
                 f"{result['distance']:.4f}"
             )
+
+            if "rerank_score" in result:
+
+                print(
+                    "Rerank score:",
+                    f"{result['rerank_score']:.4f}"
+                )
 
             if result["source_type"] == "financial_table":
 
@@ -659,9 +671,9 @@ class Retriever:
             print(result["text"][:500])
 
 
-# ----------------------------------------------
+# --------------------------------------------------
 # MAIN EXECUTION
-# ----------------------------------------------
+# --------------------------------------------------
 
 if __name__ == "__main__":
 
