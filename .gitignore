@@ -1,18 +1,48 @@
+
+# Python virtual environments
 venv/
+.venv/
+env/
+
+# Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook
 .ipynb_checkpoints/
 
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
 
+# Generated and processed data
 data/processed/
 
+# Model weights and checkpoints
+models/
+*.safetensors
+*.pt
+*.pth
+*.onnx
+
+# FAISS indexes
+faiss_index/
+*.faiss
+*.index
+
+# Logs
 *.log
 
+# IDE settings
 .vscode/
+.idea/
 
+# Operating system files
 .DS_Store
+Thumbs.db
 
-faiss_index/
-
-models/
+# Temporary files
+*.tmp
+*.temp

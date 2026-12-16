@@ -1,0 +1,117 @@
+
+{
+  "dataset_name": "HDFC Bank Annual Report RAG Evaluation Dataset",
+  "version": "1.1",
+  "source_document": "sample.pdf",
+  "description": "Ground-truth evaluation questions for document, financial table, and visual page-context retrieval. Each question specifies the primary expected retrieval source.",
+  "evaluation_scope": {
+    "document_retrieval": true,
+    "table_retrieval": true,
+    "visual_page_context_retrieval": true,
+    "image_pixel_understanding": false,
+    "note": "Visual evaluation measures retrieval of relevant page-context records. It does not evaluate actual image pixel understanding."
+  },
+  "questions": [
+    {
+      "question_id": "EVAL001",
+      "category": "numerical_financial",
+      "question": "What was HDFC Bank's net revenue in FY 2025-26?",
+      "expected_answer": "₹1,91,218.60 crore",
+      "expected_sources": [
+        {
+          "source_type": "financial_table",
+          "pdf_page": 234
+        }
+      ],
+      "evidence": "The 10 Year Financial Highlights table reports net revenues of 1,91,218.60 for FY 2025-26.",
+      "answer_type": "exact_value"
+    },
+    {
+      "question_id": "EVAL002",
+      "category": "numerical_financial",
+      "question": "What was HDFC Bank's net interest income in FY 2025-26?",
+      "expected_answer": "₹1,28,686.03 crore",
+      "expected_sources": [
+        {
+          "source_type": "financial_table",
+          "pdf_page": 234
+        }
+      ],
+      "evidence": "The 10 Year Financial Highlights table reports net interest income of 1,28,686.03 for FY 2025-26.",
+      "answer_type": "exact_value"
+    },
+    {
+      "question_id": "EVAL003",
+      "category": "financial_comparison",
+      "question": "How did HDFC Bank's net revenue change between FY 2024-25 and FY 2025-26?",
+      "expected_answer": "Net revenue increased from ₹1,68,302.37 crore in FY 2024-25 to ₹1,91,218.60 crore in FY 2025-26.",
+      "expected_sources": [
+        {
+          "source_type": "financial_table",
+          "pdf_page": 234
+        }
+      ],
+      "evidence": "The 10 Year Financial Highlights table reports net revenues of 1,68,302.37 for FY 2024-25 and 1,91,218.60 for FY 2025-26.",
+      "answer_type": "comparison"
+    },
+    {
+      "question_id": "EVAL004",
+      "category": "visual_page_retrieval",
+      "question": "Which PDF page contains HDFC Bank's value creation model?",
+      "expected_answer": "PDF page 58.",
+      "expected_sources": [
+        {
+          "source_type": "visual_page_context",
+          "pdf_page": 58,
+          "chunk_id": "visual_page_0058"
+        }
+      ],
+      "evidence": "The extracted page content includes the headings OUR VALUE CREATION MODEL and OUR PERFORMANCE ACROSS CAPITALS.",
+      "answer_type": "source_page"
+    },
+    {
+      "question_id": "EVAL005",
+      "category": "document_factual",
+      "question": "What are the core values listed in HDFC Bank's value creation model?",
+      "expected_answer": "Customer Focus, Operational Excellence, Product Leadership, People, and Sustainability.",
+      "expected_sources": [
+        {
+          "source_type": "document",
+          "pdf_page": 250
+        }
+      ],
+      "evidence": "The extracted document text on PDF page 250 lists the five core values: Customer Focus, Operational Excellence, Product Leadership, People, and Sustainability.",
+      "answer_type": "factual"
+    },
+    {
+      "question_id": "EVAL006",
+      "category": "visual_page_retrieval",
+      "question": "Which PDF page contains the 10 Year Financial Highlights table?",
+      "expected_answer": "PDF page 234.",
+      "expected_sources": [
+        {
+          "source_type": "visual_page_context",
+          "pdf_page": 234,
+          "chunk_id": "visual_page_0234"
+        }
+      ],
+      "evidence": "The extracted page content contains the heading 10 YEAR FINANCIAL HIGHLIGHTS.",
+      "answer_type": "source_page"
+    },
+    {
+      "question_id": "EVAL007",
+      "category": "csr_disclosure",
+      "question": "What CSR-funded asset is listed in the extracted disclosure on PDF page 300?",
+      "expected_answer": "An Electric Vehicle (EV) Garbage Collection Auto / Mini Truck.",
+      "expected_sources": [
+        {
+          "source_type": "visual_page_context",
+          "pdf_page": 300,
+          "chunk_id": "visual_page_0300"
+        }
+      ],
+      "evidence": "The extracted CSR asset details list an Electric Vehicle (EV) Garbage Collection Auto / Mini Truck.",
+      "answer_type": "factual"
+    }
+  ]
+}

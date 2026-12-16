@@ -1,0 +1,924 @@
+{
+    "evaluation_name": "HDFC Bank Annual Report RAG Evaluation Dataset",
+    "top_k": 5,
+    "total_questions": 7,
+    "metrics": {
+        "independent_source_recall_at_5": 0.8571,
+        "retrieved_expected_sources": 6,
+        "total_expected_sources": 7,
+        "unified_question_hit_rate_at_5": 1.0,
+        "unified_question_hits": 7
+    },
+    "visual_channel_metrics": {
+        "original_page_index": {
+            "hits": 2,
+            "total": 3,
+            "question_hit_rate_at_5": 0.6667
+        },
+        "section_index": {
+            "hits": 2,
+            "total": 3,
+            "question_hit_rate_at_5": 0.6667
+        },
+        "targeted_index": {
+            "hits": 1,
+            "total": 3,
+            "question_hit_rate_at_5": 0.3333
+        },
+        "combined_visual_union": {
+            "hits": 3,
+            "total": 3,
+            "question_hit_rate_at_5": 1.0
+        }
+    },
+    "potential_false_positive_candidates": [
+        {
+            "question_id": "EVAL001",
+            "question": "What was HDFC Bank's net revenue in FY 2025-26?",
+            "targeted_results": [
+                {
+                    "page_number": 58,
+                    "chunk_id": "visual_page_0058_section_003_targeted",
+                    "distance": 0.7407925128936768
+                },
+                {
+                    "page_number": 4,
+                    "chunk_id": "visual_page_0004_section_001_targeted",
+                    "distance": 0.8861925005912781
+                },
+                {
+                    "page_number": 76,
+                    "chunk_id": "visual_page_0076_section_001_targeted",
+                    "distance": 0.9275863170623779
+                }
+            ]
+        },
+        {
+            "question_id": "EVAL002",
+            "question": "What was HDFC Bank's net interest income in FY 2025-26?",
+            "targeted_results": [
+                {
+                    "page_number": 58,
+                    "chunk_id": "visual_page_0058_section_003_targeted",
+                    "distance": 0.7042195796966553
+                },
+                {
+                    "page_number": 4,
+                    "chunk_id": "visual_page_0004_section_001_targeted",
+                    "distance": 0.8419127464294434
+                },
+                {
+                    "page_number": 76,
+                    "chunk_id": "visual_page_0076_section_001_targeted",
+                    "distance": 0.8714907169342041
+                }
+            ]
+        },
+        {
+            "question_id": "EVAL003",
+            "question": "How did HDFC Bank's net revenue change between FY 2024-25 and FY 2025-26?",
+            "targeted_results": [
+                {
+                    "page_number": 58,
+                    "chunk_id": "visual_page_0058_section_003_targeted",
+                    "distance": 0.7738808989524841
+                },
+                {
+                    "page_number": 4,
+                    "chunk_id": "visual_page_0004_section_001_targeted",
+                    "distance": 0.8497583270072937
+                },
+                {
+                    "page_number": 76,
+                    "chunk_id": "visual_page_0076_section_001_targeted",
+                    "distance": 0.8731979131698608
+                }
+            ]
+        },
+        {
+            "question_id": "EVAL005",
+            "question": "What are the core values listed in HDFC Bank's value creation model?",
+            "targeted_results": [
+                {
+                    "page_number": 58,
+                    "chunk_id": "visual_page_0058_section_003_targeted",
+                    "distance": 0.505536675453186
+                },
+                {
+                    "page_number": 4,
+                    "chunk_id": "visual_page_0004_section_001_targeted",
+                    "distance": 0.5450458526611328
+                },
+                {
+                    "page_number": 76,
+                    "chunk_id": "visual_page_0076_section_001_targeted",
+                    "distance": 0.5632187128067017
+                }
+            ]
+        }
+    ],
+    "category_metrics": {
+        "numerical_financial": {
+            "questions": 2,
+            "unified_hits": 2
+        },
+        "financial_comparison": {
+            "questions": 1,
+            "unified_hits": 1
+        },
+        "visual_page_retrieval": {
+            "questions": 2,
+            "unified_hits": 2
+        },
+        "document_factual": {
+            "questions": 1,
+            "unified_hits": 1
+        },
+        "csr_disclosure": {
+            "questions": 1,
+            "unified_hits": 1
+        }
+    },
+    "question_results": [
+        {
+            "question_id": "EVAL001",
+            "category": "numerical_financial",
+            "question": "What was HDFC Bank's net revenue in FY 2025-26?",
+            "expected_answer": "₹1,91,218.60 crore",
+            "source_retrieval": [
+                {
+                    "expected_source_type": "financial_table",
+                    "expected_page": 234,
+                    "retrieved_in_top_k": true,
+                    "matching_chunk_ids": [
+                        "table_050",
+                        "table_047",
+                        "table_030",
+                        "table_040",
+                        "table_049"
+                    ]
+                }
+            ],
+            "source_recall_at_5": 1.0,
+            "unified_retrieval_hit_at_5": true,
+            "visual_channel_comparison": {
+                "original_page_index": {
+                    "retrieved_pages": [
+                        247,
+                        257,
+                        44,
+                        229,
+                        54
+                    ],
+                    "expected_pages": [],
+                    "matching_pages": [],
+                    "hit_at_5": false
+                },
+                "section_index": {
+                    "retrieved_pages": [
+                        247,
+                        257,
+                        229,
+                        54,
+                        44
+                    ],
+                    "expected_pages": [],
+                    "matching_pages": [],
+                    "hit_at_5": false
+                },
+                "targeted_index": {
+                    "retrieved_pages": [
+                        58,
+                        4,
+                        76
+                    ],
+                    "expected_pages": [],
+                    "matching_pages": [],
+                    "hit_at_5": false
+                },
+                "combined_visual_union": {
+                    "retrieved_pages": [
+                        4,
+                        44,
+                        54,
+                        58,
+                        76,
+                        229,
+                        247,
+                        257
+                    ],
+                    "expected_pages": [],
+                    "hit_at_5": false
+                }
+            },
+            "unified_results": [
+                {
+                    "rank": 1,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_050",
+                    "distance": 0.22512298822402954
+                },
+                {
+                    "rank": 2,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_047",
+                    "distance": 0.28549808263778687
+                },
+                {
+                    "rank": 3,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_030",
+                    "distance": 0.291449636220932
+                },
+                {
+                    "rank": 4,
+                    "source_type": "document",
+                    "page_number": 241,
+                    "chunk_id": 936,
+                    "distance": 0.299946665763855
+                },
+                {
+                    "rank": 5,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_040",
+                    "distance": 0.31147754192352295
+                }
+            ]
+        },
+        {
+            "question_id": "EVAL002",
+            "category": "numerical_financial",
+            "question": "What was HDFC Bank's net interest income in FY 2025-26?",
+            "expected_answer": "₹1,28,686.03 crore",
+            "source_retrieval": [
+                {
+                    "expected_source_type": "financial_table",
+                    "expected_page": 234,
+                    "retrieved_in_top_k": true,
+                    "matching_chunk_ids": [
+                        "table_030",
+                        "table_010",
+                        "table_029",
+                        "table_024",
+                        "table_027"
+                    ]
+                }
+            ],
+            "source_recall_at_5": 1.0,
+            "unified_retrieval_hit_at_5": true,
+            "visual_channel_comparison": {
+                "original_page_index": {
+                    "retrieved_pages": [
+                        247,
+                        257,
+                        44,
+                        258,
+                        54
+                    ],
+                    "expected_pages": [],
+                    "matching_pages": [],
+                    "hit_at_5": false
+                },
+                "section_index": {
+                    "retrieved_pages": [
+                        247,
+                        257,
+                        54,
+                        258,
+                        57
+                    ],
+                    "expected_pages": [],
+                    "matching_pages": [],
+                    "hit_at_5": false
+                },
+                "targeted_index": {
+                    "retrieved_pages": [
+                        58,
+                        4,
+                        76
+                    ],
+                    "expected_pages": [],
+                    "matching_pages": [],
+                    "hit_at_5": false
+                },
+                "combined_visual_union": {
+                    "retrieved_pages": [
+                        4,
+                        44,
+                        54,
+                        57,
+                        58,
+                        76,
+                        247,
+                        257,
+                        258
+                    ],
+                    "expected_pages": [],
+                    "hit_at_5": false
+                }
+            },
+            "unified_results": [
+                {
+                    "rank": 1,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_030",
+                    "distance": 0.16285070776939392
+                },
+                {
+                    "rank": 2,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_010",
+                    "distance": 0.20452260971069336
+                },
+                {
+                    "rank": 3,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_029",
+                    "distance": 0.2237861603498459
+                },
+                {
+                    "rank": 4,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_024",
+                    "distance": 0.24087603390216827
+                },
+                {
+                    "rank": 5,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_027",
+                    "distance": 0.24821923673152924
+                }
+            ]
+        },
+        {
+            "question_id": "EVAL003",
+            "category": "financial_comparison",
+            "question": "How did HDFC Bank's net revenue change between FY 2024-25 and FY 2025-26?",
+            "expected_answer": "Net revenue increased from ₹1,68,302.37 crore in FY 2024-25 to ₹1,91,218.60 crore in FY 2025-26.",
+            "source_retrieval": [
+                {
+                    "expected_source_type": "financial_table",
+                    "expected_page": 234,
+                    "retrieved_in_top_k": true,
+                    "matching_chunk_ids": [
+                        "table_050",
+                        "table_029",
+                        "table_049",
+                        "table_047",
+                        "table_030"
+                    ]
+                }
+            ],
+            "source_recall_at_5": 1.0,
+            "unified_retrieval_hit_at_5": true,
+            "visual_channel_comparison": {
+                "original_page_index": {
+                    "retrieved_pages": [
+                        247,
+                        44,
+                        257,
+                        229,
+                        54
+                    ],
+                    "expected_pages": [],
+                    "matching_pages": [],
+                    "hit_at_5": false
+                },
+                "section_index": {
+                    "retrieved_pages": [
+                        247,
+                        44,
+                        257,
+                        229,
+                        54
+                    ],
+                    "expected_pages": [],
+                    "matching_pages": [],
+                    "hit_at_5": false
+                },
+                "targeted_index": {
+                    "retrieved_pages": [
+                        58,
+                        4,
+                        76
+                    ],
+                    "expected_pages": [],
+                    "matching_pages": [],
+                    "hit_at_5": false
+                },
+                "combined_visual_union": {
+                    "retrieved_pages": [
+                        4,
+                        44,
+                        54,
+                        58,
+                        76,
+                        229,
+                        247,
+                        257
+                    ],
+                    "expected_pages": [],
+                    "hit_at_5": false
+                }
+            },
+            "unified_results": [
+                {
+                    "rank": 1,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_050",
+                    "distance": 0.32483306527137756
+                },
+                {
+                    "rank": 2,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_029",
+                    "distance": 0.32773905992507935
+                },
+                {
+                    "rank": 3,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_049",
+                    "distance": 0.32955223321914673
+                },
+                {
+                    "rank": 4,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_047",
+                    "distance": 0.33054643869400024
+                },
+                {
+                    "rank": 5,
+                    "source_type": "visual_page_context",
+                    "page_number": 247,
+                    "chunk_id": "visual_page_0247",
+                    "distance": 0.34120965003967285
+                }
+            ]
+        },
+        {
+            "question_id": "EVAL004",
+            "category": "visual_page_retrieval",
+            "question": "Which PDF page contains HDFC Bank's value creation model?",
+            "expected_answer": "PDF page 58.",
+            "source_retrieval": [
+                {
+                    "expected_source_type": "visual_page_context",
+                    "expected_page": 58,
+                    "retrieved_in_top_k": false,
+                    "matching_chunk_ids": []
+                }
+            ],
+            "source_recall_at_5": 0.0,
+            "unified_retrieval_hit_at_5": true,
+            "visual_channel_comparison": {
+                "original_page_index": {
+                    "retrieved_pages": [
+                        89,
+                        152,
+                        156,
+                        44,
+                        43
+                    ],
+                    "expected_pages": [
+                        58
+                    ],
+                    "matching_pages": [],
+                    "hit_at_5": false
+                },
+                "section_index": {
+                    "retrieved_pages": [
+                        89,
+                        152,
+                        156,
+                        44,
+                        10
+                    ],
+                    "expected_pages": [
+                        58
+                    ],
+                    "matching_pages": [],
+                    "hit_at_5": false
+                },
+                "targeted_index": {
+                    "retrieved_pages": [
+                        4,
+                        58,
+                        76
+                    ],
+                    "expected_pages": [
+                        58
+                    ],
+                    "matching_pages": [
+                        58
+                    ],
+                    "hit_at_5": true
+                },
+                "combined_visual_union": {
+                    "retrieved_pages": [
+                        4,
+                        10,
+                        43,
+                        44,
+                        58,
+                        76,
+                        89,
+                        152,
+                        156
+                    ],
+                    "expected_pages": [
+                        58
+                    ],
+                    "hit_at_5": true
+                }
+            },
+            "unified_results": [
+                {
+                    "rank": 1,
+                    "source_type": "visual_page_context",
+                    "page_number": 4,
+                    "chunk_id": "visual_page_0004_section_001_targeted",
+                    "distance": 0.4952770471572876
+                },
+                {
+                    "rank": 2,
+                    "source_type": "visual_page_context",
+                    "page_number": 58,
+                    "chunk_id": "visual_page_0058_section_003_targeted",
+                    "distance": 0.5730842351913452
+                },
+                {
+                    "rank": 3,
+                    "source_type": "visual_page_context",
+                    "page_number": 89,
+                    "chunk_id": "visual_page_0089_section_001",
+                    "distance": 0.47566351294517517
+                },
+                {
+                    "rank": 4,
+                    "source_type": "document",
+                    "page_number": 629,
+                    "chunk_id": 2645,
+                    "distance": 0.42833322286605835
+                },
+                {
+                    "rank": 5,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_254",
+                    "distance": 0.5133655667304993
+                }
+            ]
+        },
+        {
+            "question_id": "EVAL005",
+            "category": "document_factual",
+            "question": "What are the core values listed in HDFC Bank's value creation model?",
+            "expected_answer": "Customer Focus, Operational Excellence, Product Leadership, People, and Sustainability.",
+            "source_retrieval": [
+                {
+                    "expected_source_type": "document",
+                    "expected_page": 250,
+                    "retrieved_in_top_k": true,
+                    "matching_chunk_ids": [
+                        966
+                    ]
+                }
+            ],
+            "source_recall_at_5": 1.0,
+            "unified_retrieval_hit_at_5": true,
+            "visual_channel_comparison": {
+                "original_page_index": {
+                    "retrieved_pages": [
+                        162,
+                        311,
+                        166,
+                        88,
+                        53
+                    ],
+                    "expected_pages": [],
+                    "matching_pages": [],
+                    "hit_at_5": false
+                },
+                "section_index": {
+                    "retrieved_pages": [
+                        162,
+                        311,
+                        166,
+                        88,
+                        53
+                    ],
+                    "expected_pages": [],
+                    "matching_pages": [],
+                    "hit_at_5": false
+                },
+                "targeted_index": {
+                    "retrieved_pages": [
+                        58,
+                        4,
+                        76
+                    ],
+                    "expected_pages": [],
+                    "matching_pages": [],
+                    "hit_at_5": false
+                },
+                "combined_visual_union": {
+                    "retrieved_pages": [
+                        4,
+                        53,
+                        58,
+                        76,
+                        88,
+                        162,
+                        166,
+                        311
+                    ],
+                    "expected_pages": [],
+                    "hit_at_5": false
+                }
+            },
+            "unified_results": [
+                {
+                    "rank": 1,
+                    "source_type": "document",
+                    "page_number": 77,
+                    "chunk_id": 303,
+                    "distance": 0.4043259620666504
+                },
+                {
+                    "rank": 2,
+                    "source_type": "document",
+                    "page_number": 58,
+                    "chunk_id": 244,
+                    "distance": 0.4279683232307434
+                },
+                {
+                    "rank": 3,
+                    "source_type": "document",
+                    "page_number": 233,
+                    "chunk_id": 907,
+                    "distance": 0.45418286323547363
+                },
+                {
+                    "rank": 4,
+                    "source_type": "document",
+                    "page_number": 250,
+                    "chunk_id": 966,
+                    "distance": 0.46860742568969727
+                },
+                {
+                    "rank": 5,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_254",
+                    "distance": 0.47774583101272583
+                }
+            ]
+        },
+        {
+            "question_id": "EVAL006",
+            "category": "visual_page_retrieval",
+            "question": "Which PDF page contains the 10 Year Financial Highlights table?",
+            "expected_answer": "PDF page 234.",
+            "source_retrieval": [
+                {
+                    "expected_source_type": "visual_page_context",
+                    "expected_page": 234,
+                    "retrieved_in_top_k": true,
+                    "matching_chunk_ids": [
+                        "visual_page_0234"
+                    ]
+                }
+            ],
+            "source_recall_at_5": 1.0,
+            "unified_retrieval_hit_at_5": true,
+            "visual_channel_comparison": {
+                "original_page_index": {
+                    "retrieved_pages": [
+                        234,
+                        4,
+                        43,
+                        300,
+                        1
+                    ],
+                    "expected_pages": [
+                        234
+                    ],
+                    "matching_pages": [
+                        234
+                    ],
+                    "hit_at_5": true
+                },
+                "section_index": {
+                    "retrieved_pages": [
+                        234,
+                        234,
+                        234,
+                        234,
+                        234
+                    ],
+                    "expected_pages": [
+                        234
+                    ],
+                    "matching_pages": [
+                        234
+                    ],
+                    "hit_at_5": true
+                },
+                "targeted_index": {
+                    "retrieved_pages": [
+                        4,
+                        58,
+                        76
+                    ],
+                    "expected_pages": [
+                        234
+                    ],
+                    "matching_pages": [],
+                    "hit_at_5": false
+                },
+                "combined_visual_union": {
+                    "retrieved_pages": [
+                        1,
+                        4,
+                        43,
+                        58,
+                        76,
+                        234,
+                        300
+                    ],
+                    "expected_pages": [
+                        234
+                    ],
+                    "hit_at_5": true
+                }
+            },
+            "unified_results": [
+                {
+                    "rank": 1,
+                    "source_type": "visual_page_context",
+                    "page_number": 234,
+                    "chunk_id": "visual_page_0234",
+                    "distance": 0.46449553966522217
+                },
+                {
+                    "rank": 2,
+                    "source_type": "visual_page_context",
+                    "page_number": 4,
+                    "chunk_id": "visual_page_0004",
+                    "distance": 0.5887264013290405
+                },
+                {
+                    "rank": 3,
+                    "source_type": "visual_page_context",
+                    "page_number": 43,
+                    "chunk_id": "visual_page_0043",
+                    "distance": 0.5972051620483398
+                },
+                {
+                    "rank": 4,
+                    "source_type": "document",
+                    "page_number": 234,
+                    "chunk_id": 909,
+                    "distance": 0.585167407989502
+                },
+                {
+                    "rank": 5,
+                    "source_type": "financial_table",
+                    "page_number": 234,
+                    "chunk_id": "table_259",
+                    "distance": 0.707553505897522
+                }
+            ]
+        },
+        {
+            "question_id": "EVAL007",
+            "category": "csr_disclosure",
+            "question": "What CSR-funded asset is listed in the extracted disclosure on PDF page 300?",
+            "expected_answer": "An Electric Vehicle (EV) Garbage Collection Auto / Mini Truck.",
+            "source_retrieval": [
+                {
+                    "expected_source_type": "visual_page_context",
+                    "expected_page": 300,
+                    "retrieved_in_top_k": true,
+                    "matching_chunk_ids": [
+                        "visual_page_0300_section_001"
+                    ]
+                }
+            ],
+            "source_recall_at_5": 1.0,
+            "unified_retrieval_hit_at_5": true,
+            "visual_channel_comparison": {
+                "original_page_index": {
+                    "retrieved_pages": [
+                        300,
+                        192,
+                        65,
+                        100,
+                        234
+                    ],
+                    "expected_pages": [
+                        300
+                    ],
+                    "matching_pages": [
+                        300
+                    ],
+                    "hit_at_5": true
+                },
+                "section_index": {
+                    "retrieved_pages": [
+                        300,
+                        300,
+                        300,
+                        192,
+                        65
+                    ],
+                    "expected_pages": [
+                        300
+                    ],
+                    "matching_pages": [
+                        300
+                    ],
+                    "hit_at_5": true
+                },
+                "targeted_index": {
+                    "retrieved_pages": [
+                        4,
+                        58,
+                        76
+                    ],
+                    "expected_pages": [
+                        300
+                    ],
+                    "matching_pages": [],
+                    "hit_at_5": false
+                },
+                "combined_visual_union": {
+                    "retrieved_pages": [
+                        4,
+                        58,
+                        65,
+                        76,
+                        100,
+                        192,
+                        234,
+                        300
+                    ],
+                    "expected_pages": [
+                        300
+                    ],
+                    "hit_at_5": true
+                }
+            },
+            "unified_results": [
+                {
+                    "rank": 1,
+                    "source_type": "visual_page_context",
+                    "page_number": 300,
+                    "chunk_id": "visual_page_0300_section_001",
+                    "distance": 0.43466782569885254
+                },
+                {
+                    "rank": 2,
+                    "source_type": "visual_page_context",
+                    "page_number": 192,
+                    "chunk_id": "visual_page_0192_section_003",
+                    "distance": 0.5577609539031982
+                },
+                {
+                    "rank": 3,
+                    "source_type": "visual_page_context",
+                    "page_number": 65,
+                    "chunk_id": "visual_page_0065_section_002",
+                    "distance": 0.5599489212036133
+                },
+                {
+                    "rank": 4,
+                    "source_type": "visual_page_context",
+                    "page_number": 100,
+                    "chunk_id": "visual_page_0100_section_003",
+                    "distance": 0.5760000944137573
+                },
+                {
+                    "rank": 5,
+                    "source_type": "document",
+                    "page_number": 554,
+                    "chunk_id": 2372,
+                    "distance": 0.5767587423324585
+                }
+            ]
+        }
+    ]
+}
