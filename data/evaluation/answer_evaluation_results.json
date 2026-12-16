@@ -1,0 +1,213 @@
+{
+    "evaluation_name": "Phase 13 RAG Answer Evaluation",
+    "total_questions": 7,
+    "answer_correct": 7,
+    "answer_accuracy": 1.0,
+    "citation_correct": 7,
+    "citation_accuracy": 1.0,
+    "average_lexical_evidence_coverage": 0.6863,
+    "average_retrieval_time_seconds": 0.2054,
+    "average_generation_time_seconds": 2.5645,
+    "results": [
+        {
+            "question_id": "EVAL001",
+            "category": "numerical_financial",
+            "question": "What was HDFC Bank's net revenue in FY 2025-26?",
+            "expected_answer": "₹1,91,218.60 crore",
+            "generated_answer": "Net revenues:\nFY 2025-26: ₹ 1,91,218.60 crore\n\nSupporting sources:\nFY 2025-26: PDF page 234, chunk table_050",
+            "answer_correct": true,
+            "citation_correct": true,
+            "citation_details": {
+                "correct": true,
+                "expected_pages": [
+                    "234"
+                ],
+                "retrieved_pages": [
+                    "234",
+                    "241"
+                ]
+            },
+            "evidence_coverage": 0.5714,
+            "retrieved_pages": [
+                "234",
+                "241"
+            ],
+            "retrieval_time_seconds": 0.7919,
+            "generation_time_seconds": 0.004
+        },
+        {
+            "question_id": "EVAL002",
+            "category": "numerical_financial",
+            "question": "What was HDFC Bank's net interest income in FY 2025-26?",
+            "expected_answer": "₹1,28,686.03 crore",
+            "generated_answer": "Net interest income in financial year 2025-26 was 1,28,686.03 ₹ crore.",
+            "answer_correct": true,
+            "citation_correct": true,
+            "citation_details": {
+                "correct": true,
+                "expected_pages": [
+                    "234"
+                ],
+                "retrieved_pages": [
+                    "234"
+                ]
+            },
+            "evidence_coverage": 0.625,
+            "retrieved_pages": [
+                "234"
+            ],
+            "retrieval_time_seconds": 0.1051,
+            "generation_time_seconds": 17.922
+        },
+        {
+            "question_id": "EVAL003",
+            "category": "financial_comparison",
+            "question": "How did HDFC Bank's net revenue change between FY 2024-25 and FY 2025-26?",
+            "expected_answer": "Net revenue increased from ₹1,68,302.37 crore in FY 2024-25 to ₹1,91,218.60 crore in FY 2025-26.",
+            "generated_answer": "Comparison of Net revenues:\nNet revenues increased from FY 2024-25 to FY 2025-26.\nFY 2024-25: ₹ 1,68,302.37 crore\nFY 2025-26: ₹ 1,91,218.60 crore\n\nSupporting sources:\nFY 2024-25: PDF page 234, chunk table_049\nFY 2025-26: PDF page 234, chunk table_050",
+            "answer_correct": true,
+            "citation_correct": true,
+            "citation_details": {
+                "correct": true,
+                "expected_pages": [
+                    "234"
+                ],
+                "retrieved_pages": [
+                    "234",
+                    "247"
+                ]
+            },
+            "evidence_coverage": 0.75,
+            "retrieved_pages": [
+                "234",
+                "247"
+            ],
+            "retrieval_time_seconds": 0.0907,
+            "generation_time_seconds": 0.0008
+        },
+        {
+            "question_id": "EVAL004",
+            "category": "visual_page_retrieval",
+            "question": "Which PDF page contains HDFC Bank's value creation model?",
+            "expected_answer": "PDF page 58.",
+            "generated_answer": "The HDFC Bank value creation model is referenced on PDF page 58.",
+            "answer_correct": true,
+            "citation_correct": true,
+            "citation_details": {
+                "correct": true,
+                "expected_pages": [
+                    "58"
+                ],
+                "retrieved_pages": [
+                    "234",
+                    "4",
+                    "58",
+                    "629",
+                    "89"
+                ]
+            },
+            "evidence_coverage": 0.7273,
+            "retrieved_pages": [
+                "234",
+                "4",
+                "58",
+                "629",
+                "89"
+            ],
+            "retrieval_time_seconds": 0.049,
+            "generation_time_seconds": 0.0011
+        },
+        {
+            "question_id": "EVAL005",
+            "category": "document_factual",
+            "question": "What are the core values listed in HDFC Bank's value creation model?",
+            "expected_answer": "Customer Focus, Operational Excellence, Product Leadership, People, and Sustainability.",
+            "generated_answer": "HDFC Bank's five core values are:\n- Customer Focus\n- Operational Excellence\n- Product Leadership\n- People\n- Sustainability\n\nSupporting PDF page(s): 58, 77, 233, 234, 250",
+            "answer_correct": true,
+            "citation_correct": true,
+            "citation_details": {
+                "correct": true,
+                "expected_pages": [
+                    "250"
+                ],
+                "retrieved_pages": [
+                    "233",
+                    "234",
+                    "250",
+                    "58",
+                    "77"
+                ]
+            },
+            "evidence_coverage": 0.6875,
+            "retrieved_pages": [
+                "233",
+                "234",
+                "250",
+                "58",
+                "77"
+            ],
+            "retrieval_time_seconds": 0.2498,
+            "generation_time_seconds": 0.021
+        },
+        {
+            "question_id": "EVAL006",
+            "category": "visual_page_retrieval",
+            "question": "Which PDF page contains the 10 Year Financial Highlights table?",
+            "expected_answer": "PDF page 234.",
+            "generated_answer": "The 10 Year Financial Highlights table is located on PDF page 234.",
+            "answer_correct": true,
+            "citation_correct": true,
+            "citation_details": {
+                "correct": true,
+                "expected_pages": [
+                    "234"
+                ],
+                "retrieved_pages": [
+                    "234",
+                    "4",
+                    "43"
+                ]
+            },
+            "evidence_coverage": 0.625,
+            "retrieved_pages": [
+                "234",
+                "4",
+                "43"
+            ],
+            "retrieval_time_seconds": 0.0807,
+            "generation_time_seconds": 0.0009
+        },
+        {
+            "question_id": "EVAL007",
+            "category": "csr_disclosure",
+            "question": "What CSR-funded asset is listed in the extracted disclosure on PDF page 300?",
+            "expected_answer": "An Electric Vehicle (EV) Garbage Collection Auto / Mini Truck.",
+            "generated_answer": "The CSR disclosure identifies an Electric Vehicle (EV) Garbage Collection Auto / Mini Truck.\n\nSupporting PDF page(s): 300",
+            "answer_correct": true,
+            "citation_correct": true,
+            "citation_details": {
+                "correct": true,
+                "expected_pages": [
+                    "300"
+                ],
+                "retrieved_pages": [
+                    "100",
+                    "192",
+                    "300",
+                    "554",
+                    "65"
+                ]
+            },
+            "evidence_coverage": 0.8182,
+            "retrieved_pages": [
+                "100",
+                "192",
+                "300",
+                "554",
+                "65"
+            ],
+            "retrieval_time_seconds": 0.0704,
+            "generation_time_seconds": 0.0017
+        }
+    ]
+}
