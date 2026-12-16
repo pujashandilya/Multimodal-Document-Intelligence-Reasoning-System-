@@ -94,3 +94,14 @@ Embedding dimension: 384
 - Supporting PDF page and chunk references validated.
 
 **Limitation:** Visual retrieval currently uses extracted page text and metadata. Actual image-pixel understanding is not yet implemented.
+
+### Phase 12: Dataset Preparation and QLoRA Fine-Tuning
+- Prepared financial table QA datasets (249 training, 28 validation examples).
+- Selected Qwen2.5-1.5B-Instruct for GPU fine-tuning.
+- Applied 4-bit NF4 quantization and LoRA/PEFT.
+- Completed 5 epochs of QLoRA fine-tuning on Google Colab Tesla T4.
+- Saved final and best-available LoRA adapters.
+- Performed initial base-versus-fine-tuned model comparison.
+- Broader held-out evaluation pending.
+
+**Status:** Fine-tuning completed; broader evaluation pending.
